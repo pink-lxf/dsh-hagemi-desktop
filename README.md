@@ -14,23 +14,23 @@
 ## 一键安装（Windows）
 
 ### 方式一：直接下载 `.exe`
-1. 前往本仓库右侧 **[Releases](https://github.com/pink-lxf/My-repository/releases)** 页面，下载 **`Hagemi-Desktop-Setup-1.0.0.exe`**。
+1. 前往本仓库右侧 **[Releases](https://github.com/pink-lxf/dsh-hagemi-desktop/releases)** 页面，下载 **`Hagemi-Desktop-Setup-1.0.0.exe`**。
 2. 双击运行安装向导，完成安装后自动创建桌面快捷方式与开始菜单入口。
 3. 直接打开 **Hagemi Desktop** 即可使用（若本机已安装 Antigravity 与 Node.js >= 22，将自动完成实时联动）。
 
 ### 方式二：PowerShell 一键下载安装
 ```powershell
-$exe = "$env:TEMP\Hagemi-Desktop-Setup.exe"; Invoke-WebRequest "https://github.com/pink-lxf/My-repository/releases/latest/download/Hagemi-Desktop-Setup-1.0.0.exe" -OutFile $exe; Start-Process $exe
+$exe = "$env:TEMP\Hagemi-Desktop-Setup.exe"; Invoke-WebRequest "https://github.com/pink-lxf/dsh-hagemi-desktop/releases/latest/download/Hagemi-Desktop-Setup-1.0.0.exe" -OutFile $exe; Start-Process $exe
 ```
 
 ### 方式三：CMD（命令提示符）一键下载安装
 ```cmd
-curl -fSL "https://github.com/pink-lxf/My-repository/releases/latest/download/Hagemi-Desktop-Setup-1.0.0.exe" -o "%TEMP%\Hagemi-Desktop-Setup.exe" && start "" "%TEMP%\Hagemi-Desktop-Setup.exe"
+curl -fSL "https://github.com/pink-lxf/dsh-hagemi-desktop/releases/latest/download/Hagemi-Desktop-Setup-1.0.0.exe" -o "%TEMP%\Hagemi-Desktop-Setup.exe" && start "" "%TEMP%\Hagemi-Desktop-Setup.exe"
 ```
 
 ### 方式四：Antigravity CLI 插件安装
 ```bash
-agy plugin install https://github.com/pink-lxf/My-repository
+agy plugin install https://github.com/pink-lxf/dsh-hagemi-desktop
 ```
 
 ---
@@ -39,8 +39,8 @@ agy plugin install https://github.com/pink-lxf/My-repository
 
 **PowerShell：**
 ```powershell
-git clone https://github.com/pink-lxf/My-repository.git
-cd My-repository
+git clone https://github.com/pink-lxf/dsh-hagemi-desktop.git
+cd dsh-hagemi-desktop
 npm install
 npm start          # 开发运行
 npm run build:win  # 打包 Windows NSIS 安装包 (dist/Hagemi-Desktop-Setup-*.exe)
@@ -48,6 +48,6 @@ npm run build:win  # 打包 Windows NSIS 安装包 (dist/Hagemi-Desktop-Setup-*.
 
 **CMD（命令提示符）：**
 ```cmd
-git clone https://github.com/pink-lxf/My-repository.git && cd My-repository && npm install && npm start
+git clone https://github.com/pink-lxf/dsh-hagemi-desktop.git && cd dsh-hagemi-desktop && npm install && npm start
 ```
 

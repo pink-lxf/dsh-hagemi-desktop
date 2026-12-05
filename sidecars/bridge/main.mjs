@@ -1,4 +1,4 @@
-// Sidecar entry point when installed via `agy plugin install https://github.com/pink-lxf/My-repository`.
+// Sidecar entry point when installed via `agy plugin install https://github.com/pink-lxf/dsh-hagemi-desktop`.
 // Reuses the bundled core/lib modules and runs the localhost bridge on 127.0.0.1:17892.
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
