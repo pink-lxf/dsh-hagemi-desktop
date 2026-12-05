@@ -1,0 +1,68 @@
+{
+  "name": "hagemi-desktop",
+  "version": "1.0.0",
+  "description": "Self-contained transparent always-on-top Windows desktop pet with Antigravity live sync",
+  "type": "module",
+  "main": "main.mjs",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "verify": "node verify.mjs",
+    "build:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.hagemi.desktop",
+    "productName": "Hagemi Desktop",
+    "artifactName": "Hagemi-Desktop-Setup-${version}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.mjs",
+      "preload.cjs",
+      "index.html",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "core",
+        "to": "core"
+      },
+      {
+        "from": "bridge",
+        "to": "bridge"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hagemi Desktop",
+      "runAfterFinish": true
+    }
+  }
+}

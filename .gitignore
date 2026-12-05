@@ -1,0 +1,9 @@
+node_modules/
+dist/
+rollback/
+*.log
+self-test-result.json
+verify-report.json
+hagemi.ico
+.DS_Store
+Thumbs.db

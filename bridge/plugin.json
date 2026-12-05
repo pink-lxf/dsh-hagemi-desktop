@@ -1,0 +1,6 @@
+{
+  "name": "hagemi-desktop-bridge",
+  "displayName": "Hagemi Desktop Bridge",
+  "description": "Local bridge sidecar that streams Antigravity agent status, quota, and AI comments to the standalone Hagemi Desktop window.",
+  "version": "1.0.0"
+}
