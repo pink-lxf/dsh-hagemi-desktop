@@ -5,11 +5,12 @@
   "type": "module",
   "main": "main.mjs",
   "private": false,
+  "author": "pink-lxf",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
     "verify": "node verify.mjs",
-    "build:win": "electron-builder --win nsis"
+    "build:win": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "^35.0.0",
