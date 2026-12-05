@@ -13,7 +13,7 @@
 
 ## 一键安装（Windows）
 
-1. 前往本仓库右侧 **[Releases](../../releases)** 页面，下载 **`Hagemi-Desktop-Setup-1.0.0.exe`**。
+1. 前往本仓库右侧 **[Releases](https://github.com/pink-lxf/My-repository/releases)** 页面，下载 **`Hagemi-Desktop-Setup-1.0.0.exe`**。
 2. 双击运行安装向导，完成安装后自动创建桌面快捷方式与开始菜单入口。
 3. 直接打开 **Hagemi Desktop** 即可使用（若本机已安装 Antigravity 与 Node.js >= 22，将自动完成实时联动）。
 
@@ -22,8 +22,8 @@
 ## 从源码运行与构建 `.exe`
 
 ```powershell
-git clone <your-repo-url>
-cd hagemi-desktop
+git clone https://github.com/pink-lxf/My-repository.git
+cd My-repository
 npm install
 npm start          # 开发运行
 npm run build:win  # 打包 Windows NSIS 安装包 (dist/Hagemi-Desktop-Setup-*.exe)
