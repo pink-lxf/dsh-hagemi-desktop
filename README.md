@@ -28,6 +28,11 @@ $exe = "$env:TEMP\Hagemi-Desktop-Setup.exe"; Invoke-WebRequest "https://github.c
 curl -fSL "https://github.com/pink-lxf/My-repository/releases/latest/download/Hagemi-Desktop-Setup-1.0.0.exe" -o "%TEMP%\Hagemi-Desktop-Setup.exe" && start "" "%TEMP%\Hagemi-Desktop-Setup.exe"
 ```
 
+### 方式四：Antigravity CLI 插件安装
+```bash
+agy plugin install https://github.com/pink-lxf/My-repository
+```
+
 ---
 
 ## 从源码运行与构建 `.exe`

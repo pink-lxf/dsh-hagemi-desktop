@@ -1,0 +1,7 @@
+{
+  "display_name": "Hagemi Desktop Bridge",
+  "description": "Streams Antigravity agent activity, quota, and AI comments over localhost (127.0.0.1:17892) to Hagemi Desktop.",
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always"
+}

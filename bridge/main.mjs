@@ -18,7 +18,8 @@ const appDataDir = resolve(geminiDir, process.env.ANTIGRAVITY_APP_DATA_DIR || 'a
 const dataDir = join(appDataDir, 'sidecar_data', 'hagemi-desktop', 'data');
 try { mkdirSync(dataDir, { recursive: true }); process.chdir(dataDir); } catch { /* ignore */ }
 
-const load = (f) => import(pathToFileURL(join(HERE, 'lib', f)).href);
+const LIB_DIR = process.env.HAGEMI_CORE_LIB_DIR || join(HERE, 'lib');
+const load = (f) => import(pathToFileURL(join(LIB_DIR, f)).href);
 const [{ Brain, Budget, ModelResolver }, { ambientTriggers, chooseState, classifyTurnEnd, festival, isLate, modelFamily, REACTIONS, timeOfDay }, { fill, resolveLanguage, UI }, { LanguageServer }, { Monitor }, { formatDuration, isResetSoon, levelForModel, parseQuota, quotaEvents, quotaRows, summarize }, { SettingsStore }] = await Promise.all(['brain.mjs', 'director.mjs', 'lines.mjs', 'ls-client.mjs', 'monitor.mjs', 'quota.mjs', 'settings.mjs'].map(load));
 
 const clients = new Set();
