@@ -28,6 +28,7 @@
       "main.mjs",
       "preload.cjs",
       "index.html",
+      "features.js",
       "package.json"
     ],
     "extraResources": [

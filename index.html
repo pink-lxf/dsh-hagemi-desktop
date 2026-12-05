@@ -1,66 +1,24 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <title>Hagemi Desktop</title>
-  <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent !important; user-select: none; -webkit-user-select: none; }
-  </style>
-</head>
-<body>
-  <script>
-    (() => {
-      const pending = [];
-      let ignoring = true;
-      let dragging = false;
-
-      window.__hagemiDesktop.onMessage((msg) => {
-        if (window.__hagemiPet) window.__hagemiPet.receive(msg);
-        else pending.push(msg);
-      });
-
-      const setIgnore = (next) => {
-        if (next === ignoring) return;
-        ignoring = next;
-        window.__hagemiDesktop.setIgnoreMouse(ignoring);
-      };
-
-      const updateHit = (x, y) => {
-        if (dragging) return setIgnore(false);
-        const hit = typeof window.__hagemiDesktopHitTest === 'function'
-          ? !!window.__hagemiDesktopHitTest(x, y)
-          : document.elementFromPoint(x, y)?.id === 'hagemi-pet-host';
-        setIgnore(!hit);
-      };
-
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        window.__hagemiDesktop.endWindowDrag();
-      };
-
-      window.__hagemiDesktopBridge = {
-        onDragStart() { dragging = true; setIgnore(false); window.__hagemiDesktop.startWindowDrag(); },
-        onDragMove() { if (dragging) window.__hagemiDesktop.moveWindowDrag(); },
-        onDragEnd: endDrag,
-      };
-
-      window.addEventListener('mousemove', (e) => updateHit(e.clientX, e.clientY), { passive: true });
-      window.addEventListener('pointerup', (e) => { endDrag(); updateHit(e.clientX, e.clientY); }, true);
-      window.addEventListener('pointercancel', () => { endDrag(); setIgnore(true); }, true);
-      window.addEventListener('blur', () => { endDrag(); setIgnore(true); });
-
-      window.__hagemiDesktop.getRendererSource().then((source) => {
-        const s = document.createElement('script');
-        s.textContent = source;
-        document.body.appendChild(s);
-        const t = setInterval(() => {
-          if (!window.__hagemiPet) return;
-          clearInterval(t);
-          while (pending.length) window.__hagemiPet.receive(pending.shift());
-        }, 20);
-      }).catch((e) => console.error('[hagemi-desktop] boot failed:', e));
-    })();
-  </script>
-</body>
-</html>
+<html lang="zh-CN"><head><meta charset="utf-8" /><title>Hagemi Desktop</title>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent!important;user-select:none;-webkit-user-select:none}</style></head>
+<body><script>
+(() => {
+  const pending = [], api = window.__hagemiDesktop;
+  let ignoring = true, dragging = false, lastBusy = false;
+  api.onMessage((m) => window.__hagemiPet ? window.__hagemiPet.receive(m) : pending.push(m));
+  const setIgnore = (n) => { if (n !== ignoring) { ignoring = n; api.setIgnoreMouse(n); } };
+  const syncBusy = () => { const b = dragging || !!(window.__hagemiDesktopUiOpen?.()) || !!(window.__hagemiFeatures?.isOpen()); if (b !== lastBusy) { lastBusy = b; api.setUiBusy(b); } };
+  const updateHit = (x, y) => { syncBusy(); if (dragging) return setIgnore(false); const fHit = !!(window.__hagemiFeatures?.hit(x, y)); setIgnore(!(fHit || (window.__hagemiDesktopHitTest ? !!window.__hagemiDesktopHitTest(x, y) : document.elementFromPoint(x, y)?.id === 'hagemi-pet-host'))); };
+  const endDrag = () => { if (!dragging) return; dragging = false; api.endWindowDrag(); syncBusy(); };
+  window.__hagemiDesktopBridge = { onDragStart() { dragging = true; syncBusy(); setIgnore(false); api.startWindowDrag(); }, onDragMove() { if (dragging) api.moveWindowDrag(); }, onDragEnd: endDrag };
+  window.addEventListener('mousemove', (e) => updateHit(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('pointerup', (e) => { endDrag(); updateHit(e.clientX, e.clientY); }, true);
+  window.addEventListener('pointercancel', () => { endDrag(); setIgnore(true); }, true);
+  window.addEventListener('blur', () => { endDrag(); if (!window.__hagemiFeatures?.isOpen()) setIgnore(true); });
+  setInterval(syncBusy, 250);
+  api.getRendererSource().then((src) => {
+    const s = document.createElement('script'); s.textContent = src; document.body.appendChild(s);
+    const t = setInterval(() => { if (!window.__hagemiPet) return; clearInterval(t); while (pending.length) window.__hagemiPet.receive(pending.shift()); }, 20);
+  }).catch((e) => console.error('[hagemi-desktop] boot failed:', e));
+})();
+</script><script src="features.js"></script></body></html>

@@ -21,9 +21,9 @@ const PROD_FILES = [
   join(__dirname, 'main.mjs'),
   join(__dirname, 'preload.cjs'),
   join(__dirname, 'index.html'),
-  join(BRIDGE_PLUGIN, 'sidecars', 'bridge', 'main.mjs'),
-  join(BRIDGE_PLUGIN, 'plugin.json'),
-  join(BRIDGE_PLUGIN, 'sidecars', 'bridge', 'sidecar.json'),
+  join(__dirname, 'features.js'),
+  join(__dirname, 'bridge', 'main.mjs'),
+  join(__dirname, 'bridge', 'plugin.json'),
 ];
 
 const lineStats = PROD_FILES.map((p) => ({
@@ -90,6 +90,10 @@ try {
   const centerHit = await getJson(`http://127.0.0.1:${VERIFY_PORT}/hit?x=230&y=322`);
   const cornerHit = await getJson(`http://127.0.0.1:${VERIFY_PORT}/hit?x=5&y=5`);
   record('pixel-hit-test-accuracy', centerHit.hit === true && cornerHit.hit === false, { centerHit, cornerHit });
+
+  const feat = await getJson(`http://127.0.0.1:${VERIFY_PORT}/test-features`);
+  record('new-features-chat-and-tts-ready', feat.loaded && feat.openState === true && feat.chatHit === true && feat.closedState === false && feat.hasSpeech === true, feat);
+  record('tray-icon-initialized', state?.trayOk === true, { trayOk: state?.trayOk });
 
   // 3. 混合 DPI（主屏 1.5x -> 副屏 1.0x）60 步连续拖拽基准测试
   const displays = state?.displays || [];

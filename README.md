@@ -5,9 +5,14 @@
 ## 核心特性
 
 - **开箱即用、零前置插件**：全部引擎、渲染器与立绘素材已内置打包，下载 `.exe` 双击安装即可运行。
-- **独立局部透明置顶小窗**：无白框、不遮挡全屏视频或工作窗口，空白区域像素级点击穿透。
-- **主屏 / 副屏自由拖动**：原生窗口跨多显示器拖动（兼容 150% + 100% 混合 DPI），自动记忆位置；外接显示器断开后自动回退主屏右下角。
-- **自动联动 Antigravity**：首次启动自动部署内置的本地桥接插件，打开 Antigravity 后 1~2 秒内自动同步状态与小鱼干额度（15s SSE 心跳保活防休眠假死）；未打开 Antigravity 时也可作为独立桌宠交互（摸头、戳她、拖拽、右键设置）。
+- **独立局部透明置顶小窗**：无白框、不抢截图工具焦点、任务栏看门狗防幽灵按钮；主进程纯算术兜底 + 像素级点击穿透，防 Windows 鼠标钩子失灵。
+- **主屏 / 副屏自由拖动与一键瞬移**：原生窗口跨多显示器拖动（兼容 150% + 100% 混合 DPI），支持托盘一键切换到指定屏幕，拔掉副屏自动回到主屏右下角。
+- **实用桌面交互**：
+  - 全局快捷键：`Alt + Shift + H` 秒藏/显示、`Alt + Shift + C` 打开快捷聊天框（直接复用 Antigravity 账号和 Hagemi 聊天，无需额外 API Key）、`Alt + Shift + T` 呼唤说话；
+  - **拖放文件交互**：直接把本地文件拖到 Hagemi 身上，自动识别文件名与文本摘要并填入聊天框，支持一键复制路径；
+  - **自动桌面溜达 & 任务语音播报（TTS）**：托盘一键开启桌面漫步（鼠标靠近自动停步）与任务完成/报错/等待确认中文语音提醒；
+  - 托盘直显连接状态与小鱼干剩余额度，支持**勿扰穿透模式**、**透明度调节（100% / 85% / 65% / 45%）**与**开机自启动**。
+- **自动联动 Antigravity**：首次启动自动部署内置本地桥接插件，打开 Antigravity 后 1~2 秒内自动同步状态与额度，支持休眠唤醒秒级自愈重连。
 
 ---
 
@@ -50,4 +55,21 @@ npm run build:win  # 打包 Windows NSIS 安装包 (dist/Hagemi-Desktop-Setup-*.
 ```cmd
 git clone https://github.com/pink-lxf/dsh-hagemi-desktop.git && cd dsh-hagemi-desktop && npm install && npm start
 ```
+
+---
+
+## 致谢与许可
+
+插件代码：MIT。
+
+角色美术：来自 CrossPet，采用 CC BY-NC-SA 4.0。仅限非商业使用，衍生作品须使用相同许可。
+
+灵感来自 CrossPet（作者 lokicorvus 及贡献者）。其代码采用 MIT，美术采用 CC BY-NC-SA 4.0。
+
+非官方同人项目，与 Google 无关。
+
+- [GitHub 上的 CrossPet](https://github.com/lokicorvus/crosspet)
+- [查看 CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- 完整第三方声明见 [NOTICE.md](NOTICE.md)。
+
 
